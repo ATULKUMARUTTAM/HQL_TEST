@@ -9,10 +9,11 @@ import java.util.List;
 public class Book
 {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     public int id;
     public String title;
 
-    public boolean isIssued;
+    public boolean issued;
 
     @ManyToMany
     @JoinTable(name = "book_author",
@@ -20,16 +21,15 @@ public class Book
         inverseJoinColumns = @JoinColumn(name = "author_id"))
     public List<Author> authors = new ArrayList<>();
 
-    @OneToOne(mappedBy = "book", cascade = CascadeType.ALL)
-    public IssuedBooks issuedBook;
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL)
+    public List<IssuedBooks> issuedBooks = new ArrayList<>();
 
     public boolean isIssued() {
-        return isIssued;
+        return issued;
     }
 
-
     public void setIssued(boolean issued) {
-        isIssued = issued;
+        this.issued = issued;
     }
 
     public String getTitle() {
@@ -54,7 +54,7 @@ public class Book
     public Book(String title, boolean isIssued)
     {
         this.title = title;
-        this.isIssued = isIssued;
+        this.issued = isIssued;
     }
 
     @Override
@@ -62,8 +62,7 @@ public class Book
         return "Book{" +
                 "id=" + id +
                 ", title='" + title + '\'' +
-                ", isIssued=" + isIssued +
-                ", issuedBook=" + issuedBook +
+                ", isIssued=" + issued +
                 '}';
     }
 }

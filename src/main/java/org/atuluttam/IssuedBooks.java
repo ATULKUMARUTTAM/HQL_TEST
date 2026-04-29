@@ -11,7 +11,7 @@ public class IssuedBooks
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public int id;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "book_id")
     public Book book;
 
@@ -21,9 +21,17 @@ public class IssuedBooks
 
     public LocalDate issueDate;
     public LocalDate returnDate;
+    public LocalDate dueDate;
 
     public double fine;
 
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
     public Book getBook() {
         return book;
     }
@@ -75,5 +83,15 @@ public class IssuedBooks
         this.fine = fine;
     }
 
-
+    @Override
+    public String toString() {
+        return "IssuedBooks{" +
+                "id=" + id +
+                ", book=" + book.getTitle() +
+                ", student=" + student.getName() +
+                ", issueDate=" + issueDate +
+                ", returnDate=" + returnDate +
+                ", fine=" + fine +
+                '}';
+    }
 }
